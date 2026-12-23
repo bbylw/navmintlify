@@ -1,6 +1,4 @@
-[English](#english) · [简体中文](#chinese)
-
-<a id="english"></a>
+[English](#webnav-hub-mintlify-edition) · [简体中文](#webnav-hubmintlify-版)
 
 # WebNav Hub (Mintlify Edition)
 
@@ -169,7 +167,7 @@ For a static navigation page with 198 links, dropping it on Cloudflare Pages / V
 
 ---
 
-<a id="chinese"></a>
+[English](#webnav-hub-mintlify-edition) · 简体中文
 
 # WebNav Hub（Mintlify 版）
 
