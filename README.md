@@ -13,6 +13,7 @@ A web navigation site migrated from the `index.html` of [bbylw/p](https://github
 - **6 categories, 198 links**: AI Search 55, Hosted & Social 24, Utilities 95, Tech News 9, Cloud Storage 7, Email 8
 - **Original appearance**: dark theme with orange accents (`#ff9000`), black header, sticky pill category navigation, responsive card grid, Font Awesome 7.3.1 icons, footer, and 3 native `<dialog>` info modals (Privacy Policy / Terms of Use / Contact Us)
 - **Original interactions**: smooth scrolling and URL hash updates when clicking a category; automatic active-category highlighting on scroll (`scroll-target-group`, with an `IntersectionObserver` fallback); deep links such as `#ai-search`; modals powered by `commandfor` / `closedby="any"` with fallbacks for older browsers; `prefers-reduced-motion` support
+- **Site search**: filters all 198 sites live by name, URL, or category; includes a result count, empty state, clear button, and `/` keyboard shortcut
 - **Responsive**: works on desktop, tablet, and mobile (verified at 1440, 1920, 1024, 768, and 390 viewports)
 
 ## Project Structure
@@ -182,6 +183,7 @@ For a static navigation page with 198 links, dropping it on Cloudflare Pages / V
 - **6 个分类、198 个链接**：Ai搜索 55、托管社交 24、实用工具 95、科技资讯 9、云存储 7、电子邮箱 8
 - **原版外观**：深色 + 橙色（`#ff9000`）主题、黑底页头、吸顶胶囊分类导航、响应式卡片网格、FontAwesome 7.3.1 图标、页脚与 3 个原生 `<dialog>` 信息弹窗（隐私政策 / 使用条款 / 联系我们）
 - **原版交互**：点击分类平滑滚动并写入 URL hash、滚动自动高亮当前分类（`scroll-target-group`，不支持时回退 `IntersectionObserver`）、支持 `#ai-search` 这类锚点深链、弹窗支持 `commandfor` / `closedby="any"` 并提供旧浏览器回退、`prefers-reduced-motion` 降级
+- **站内搜索**：输入即按站点名称、网址或分类实时筛选全部 198 个站点，提供结果计数、空状态、清空按钮与 `/` 快捷键
 - **响应式**：适配桌面 / 平板 / 手机（已对比 1440、1920、1024、768、390 视口）
 
 ## 目录结构

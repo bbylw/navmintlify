@@ -5,6 +5,18 @@ const webnavHtml = `
   <header>
     <a href="#main-content" class="skip-link">跳到主内容</a>
     <h1>WebNav Hub</h1>
+    <div class="search-shell" role="search">
+      <div class="search-field">
+        <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+        <label class="sr-only" for="site-search">搜索站点名称</label>
+        <input id="site-search" class="search-input" type="search" placeholder="搜索站点名称..." autocomplete="off" spellcheck="false" aria-controls="main-content" />
+        <span class="search-count" aria-hidden="true"></span>
+        <button type="button" class="search-clear" aria-label="清空搜索" hidden>
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p class="search-status sr-only" role="status" aria-live="polite"></p>
+    </div>
   </header>
   <nav aria-label="主要">
     <ul>
@@ -845,6 +857,11 @@ const webnavHtml = `
         </li>
       </ul>
     </section>
+    <div class="search-empty" hidden>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <p>没有找到匹配的站点</p>
+      <button type="button" class="search-reset">清除搜索</button>
+    </div>
   </main>
   <footer>
     <p>© <span id="year"></span> WebNav Hub. 保留所有权利。</p>

@@ -20,6 +20,99 @@
       var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       var supportsScrollTargetGroup = CSS.supports("scroll-target-group", "auto");
 
+      // Site search: filter link cards by site name, URL and category name.
+      var searchInput = app.querySelector(".search-input");
+      var searchClear = app.querySelector(".search-clear");
+      var searchCount = app.querySelector(".search-count");
+      var searchStatus = app.querySelector(".search-status");
+      var searchEmpty = app.querySelector(".search-empty");
+      var searchReset = app.querySelector(".search-reset");
+      var searchCards = Array.from(app.querySelectorAll(".link-card")).map(function (card) {
+        var link = card.querySelector("h3 a");
+        var section = card.closest("section");
+        var category = section ? section.querySelector(".category-title") : null;
+        var haystack = [
+          link ? link.textContent : "",
+          link ? link.getAttribute("href") : "",
+          category ? category.textContent : ""
+        ].join(" ").toLowerCase();
+        return { card: card, section: section, haystack: haystack };
+      });
+
+      function applySearch() {
+        if (!searchInput) return;
+        var query = searchInput.value.trim().toLowerCase();
+        var tokens = query ? query.split(/\s+/).filter(Boolean) : [];
+        var hasQuery = tokens.length > 0;
+        var visibleCount = 0;
+        var activeSections = {};
+
+        searchCards.forEach(function (item) {
+          var match = !hasQuery || tokens.every(function (token) {
+            return item.haystack.indexOf(token) !== -1;
+          });
+          item.card.hidden = !match;
+          if (match) {
+            visibleCount += 1;
+            if (item.section) activeSections[item.section.id] = true;
+          }
+        });
+
+        sections.forEach(function (section) {
+          section.hidden = hasQuery && !activeSections[section.id];
+        });
+
+        if (searchClear) searchClear.hidden = !hasQuery;
+        if (searchCount) searchCount.textContent = hasQuery ? String(visibleCount) : "";
+        if (searchEmpty) searchEmpty.hidden = !(hasQuery && visibleCount === 0);
+        if (searchStatus) {
+          searchStatus.textContent = hasQuery
+            ? (visibleCount > 0 ? "找到 " + visibleCount + " 个站点" : "没有找到匹配的站点")
+            : "";
+        }
+      }
+
+      function clearSearch() {
+        if (!searchInput) return;
+        searchInput.value = "";
+        applySearch();
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applySearch);
+        searchInput.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            if (searchInput.value) {
+              event.preventDefault();
+              clearSearch();
+            } else {
+              searchInput.blur();
+            }
+          }
+        });
+      }
+      if (searchClear) {
+        searchClear.addEventListener("click", function () {
+          clearSearch();
+          if (searchInput) searchInput.focus();
+        });
+      }
+      if (searchReset) {
+        searchReset.addEventListener("click", function () {
+          clearSearch();
+          if (searchInput) searchInput.focus({ preventScroll: true });
+        });
+      }
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+        var target = event.target;
+        var tag = target && target.tagName ? target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select" || (target && target.isContentEditable)) return;
+        if (!searchInput) return;
+        event.preventDefault();
+        searchInput.focus();
+      });
+
       function getScrollBehavior() {
         return motionQuery.matches ? "auto" : "smooth";
       }
@@ -54,6 +147,9 @@
           var targetId = this.getAttribute("href").split("#")[1];
           var targetElement = document.getElementById(targetId);
           if (targetElement) {
+            if (searchInput && searchInput.value.trim()) {
+              clearSearch();
+            }
             setActiveNavLink(this);
             navigateToSection(targetElement);
 
