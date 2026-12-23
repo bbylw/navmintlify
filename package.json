@@ -1,0 +1,12 @@
+{
+  "name": "webnav-hub",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/build-icons.mjs",
+    "icons:check": "node scripts/build-icons.mjs --check"
+  },
+  "devDependencies": {
+    "subset-font": "^2.10.0"
+  }
+}

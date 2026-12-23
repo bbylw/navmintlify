@@ -14,7 +14,8 @@
 - 站点基于 [Mintlify](https://mintlify.com)；配置在 `docs.json`，入口页 `index.mdx` 只渲染 `snippets/webnav.jsx` 的 `<WebNav />`
 - `snippets/webnav.jsx` 用 `dangerouslySetInnerHTML` 原样注入 HTML：不要把这些标记改写为普通 JSX 标签，否则会被 Mintlify 的 MDX 组件覆盖并破坏样式
 - 原页面样式在 `style.css`（作用域 `#webnav-app`，末尾 "Mintlify integration" 段隐藏文档外壳），行为脚本在 `script.js`
-- 改完运行 `mint validate` 与 `mint dev` 检查
+- `style.css` 顶部 `/* FA-SUBSET:START */` 到 `/* FA-SUBSET:END */` 之间是 `scripts/build-icons.mjs` 生成的 Font Awesome 内联子集，不要手改；增删或更换任何 `fa-*` 图标后运行 `npm run icons`（需先 `npm ci`），CI 会运行 `npm run icons:check`
+- 改完运行 `npm run icons:check`、`mint validate`、`mint broken-links` 与 `mint dev` 检查
 
 ## Terminology
 

@@ -5,3 +5,10 @@
 # Draft content
 drafts/
 *.draft.mdx
+
+# Repository-only files and local tooling
+assets/
+scripts/
+package.json
+package-lock.json
+AGENTS.md
