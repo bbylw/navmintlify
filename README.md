@@ -8,6 +8,26 @@ A web navigation site migrated from the `index.html` of [bbylw/p](https://github
 - Original project: <https://github.com/bbylw/p>
 - Deployment: the repository is connected to Mintlify and publishes automatically on every push to `main`
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshot-desktop.jpg" alt="Desktop layout: title, capsule search field, sticky category navigation, and card grid" width="880">
+</p>
+
+<p align="center"><em>Desktop — title, capsule search field, sticky category navigation, and the card grid</em></p>
+
+<p align="center">
+  <img src="assets/screenshot-search.jpg" alt="Live search filtering the 198 sites down to 5 matches for chat" width="880">
+</p>
+
+<p align="center"><em>Live search — every keystroke filters the 198 sites; the count badge and clear button sit inside the field</em></p>
+
+<p align="center">
+  <img src="assets/screenshot-mobile.jpg" alt="Mobile layout at 390px wide" width="270">
+</p>
+
+<p align="center"><em>Mobile — the same layout collapsing to a single column at 390px</em></p>
+
 ## Features and Fidelity
 
 - **6 categories, 198 links**: AI Search 55, Hosted & Social 24, Utilities 95, Tech News 9, Cloud Storage 7, Email 8
@@ -178,6 +198,26 @@ For a static navigation page with 198 links, dropping it on Cloudflare Pages / V
 - 仓库：<https://github.com/bbylw/navmintlify>
 - 原站：<https://github.com/bbylw/p>
 - 部署：仓库已绑定 Mintlify，`main` 分支推送后自动发布
+
+## 网站截图
+
+<p align="center">
+  <img src="assets/screenshot-desktop.jpg" alt="桌面端：标题、胶囊搜索框、吸顶分类导航与卡片网格" width="880">
+</p>
+
+<p align="center"><em>桌面端 —— 标题、胶囊搜索框、吸顶分类导航与卡片网格</em></p>
+
+<p align="center">
+  <img src="assets/screenshot-search.jpg" alt="站内搜索：输入 chat 后实时筛选出 5 个站点" width="880">
+</p>
+
+<p align="center"><em>站内搜索 —— 输入即实时筛选 198 个站点，计数徽标与清空按钮都在框内</em></p>
+
+<p align="center">
+  <img src="assets/screenshot-mobile.jpg" alt="移动端 390px 宽布局" width="270">
+</p>
+
+<p align="center"><em>移动端 —— 390px 下收为单列布局</em></p>
 
 ## 功能与还原度
 
