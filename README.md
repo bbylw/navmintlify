@@ -1,3 +1,7 @@
+[English](#english) · [简体中文](#chinese)
+
+<a id="english"></a>
+
 # WebNav Hub (Mintlify Edition)
 
 A web navigation site migrated from the `index.html` of [bbylw/p](https://github.com/bbylw/p), keeping the original **UI and interactions 1:1**. It is hosted, validated, and published with [Mintlify](https://mintlify.com).
@@ -164,6 +168,8 @@ For a static navigation page with 198 links, dropping it on Cloudflare Pages / V
 - Icons: [Font Awesome Free](https://fontawesome.com/) 7.3.1 (loaded via CDN).
 
 ---
+
+<a id="chinese"></a>
 
 # WebNav Hub（Mintlify 版）
 
