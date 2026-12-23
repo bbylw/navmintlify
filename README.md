@@ -2,10 +2,10 @@
 
 由 [bbylw/p](https://github.com/bbylw/p) 的 `index.html` 迁移而来的网址导航站：**界面与交互 1:1 保持原样**，由 [Mintlify](https://mintlify.com) 承载、校验与发布。
 
-- 线上站点：<https://navmintlify.mintlify.site/>
 - 仓库：<https://github.com/bbylw/navmintlify>
 - 复刻来源：<https://github.com/pusvsimg/minnav>
 - 原站：<https://github.com/bbylw/p>
+- 部署：仓库已绑定 Mintlify，`main` 分支推送后自动发布
 
 ## 功能与还原度
 
@@ -24,7 +24,6 @@
 | `style.css` | 原页面 CSS（全部规则作用域化到 `#webnav-app`）+ 末尾 “Mintlify integration” 段落负责隐藏文档外壳、还原原站布局 |
 | `script.js` | 原页面行为脚本（滚动高亮、平滑滚动、弹窗兼容等），已适配 Mintlify 的客户端路由 |
 | `favicon.svg` | 与原站一致的站点图标 |
-| `.github/workflows/mintlify.yml` | GitHub Actions 自动部署工作流（push 到 `main` 即部署） |
 | `.mintignore` | Mintlify 构建忽略项 |
 | `AGENTS.md` | 给 AI 编码代理的项目说明（记录关键坑位与约束） |
 | `LICENSE` | 原始项目的许可证 |
@@ -42,13 +41,7 @@ mint broken-links    # 内部链接检查
 
 ## 部署与发布
 
-站点通过 **Mintlify 可信 GitHub 仓库 + GitHub Actions OIDC** 部署，仓库里不保存任何密钥：
-
-1. `mint deploy --github --subdomain navmintlify` 创建站点 `<https://navmintlify.mintlify.site/>`，并把 `bbylw/navmintlify` 的 `main` 分支设为可信部署源；
-2. 生成的 `.github/workflows/mintlify.yml` 在每次 push 到 `main` 时运行 `npx mint@latest deploy --subdomain navmintlify`（权限仅 `id-token: write`、`contents: read`）；
-3. 推送后到 GitHub Actions 或 Mintlify 后台 **Publishes** 查看部署状态，部署通常几十秒到几分钟完成。
-
-首次上线时站点是未认领状态，可用 `mint claim` 生成认领链接，由账号持有人登录并点 **Confirm** 把站点转入自己的 Mintlify 账号。
+`bbylw/navmintlify` 已绑定 Mintlify，直接推送到 `main` 即自动构建发布，无需额外的 GitHub Actions 工作流或仓库密钥；发布状态在 Mintlify 后台查看。本地改完先执行 `mint validate` 校验即可。
 
 ## 迁移过程与技术重点
 
