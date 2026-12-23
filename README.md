@@ -41,7 +41,21 @@ mint broken-links    # 内部链接检查
 
 ## 部署与发布
 
-`bbylw/navmintlify` 已绑定 Mintlify，直接推送到 `main` 即自动构建发布，无需额外的 GitHub Actions 工作流或仓库密钥；发布状态在 Mintlify 后台查看。本地改完先执行 `mint validate` 校验即可。
+按站点是否已归属自己的 Mintlify 账号，分为“不认领”和“认领”两种状态，选择其中一种即可。
+
+### 不认领（当前仓库的绑定方式）
+
+- **适用场景**：仓库已通过 Mintlify GitHub 集成绑定站点，例如本仓库线上地址 <https://nav.mintlify.app/>。
+- **操作方式**：直接推送到 `main` 即自动构建发布，不需要 `mint deploy`、`mint claim`，也不需要额外的 GitHub Actions 工作流或仓库密钥。
+- **状态特点**：站点已归属你的 Mintlify 工作区，长期有效；发布状态、自定义域名和部署记录都在 Mintlify 后台管理。
+
+### 认领（匿名站点转入账号）
+
+- **适用场景**：通过 `mint deploy --github --subdomain <name>` 或 `mint deploy --subdomain <name>` 创建的是未归属账号的匿名站点（例如 `https://<name>.mintlify.site/`），有效期为 24 小时。
+- **操作方式**：在项目目录运行 `mint claim` 生成认领链接，由站点归属人打开链接、用任意 Mintlify 账号登录后点 **Confirm** 即可；首次部署时也可以加 `--email you@example.com` 预填邮箱。
+- **状态特点**：认领后站点转入自己的 Mintlify 账号长期保留，可继续配置自定义域名；不认领则 24 小时后自动回收。
+
+> 仓库已经绑定 Mintlify 时走“不认领”方式即可；只有使用匿名 `mint deploy` 创建的站点才需要“认领”。本地改完先执行 `mint validate` 校验。
 
 ## 迁移过程与技术重点
 
@@ -104,7 +118,7 @@ export const WebNav = () => {
 - 截图像素差约 0.4%–1.4%，仅来自字体抗锯齿；
 - 198 个链接、导航、页脚、弹窗文案逐项相等；
 - 导航点击跳转（`#tools`、`#tech-news`）、滚动高亮、弹窗开关 / 按钮 / 点击遮罩、`/#tools` 深链、198 个 FontAwesome 图标均正常，无 JS 报错；
-- 干净重启 `mint dev` 后复验通过，GitHub Actions 部署后线上页面复验通过。
+- 干净重启 `mint dev` 后复验通过，Mintlify 部署后线上页面复验通过。
 
 ## 修改指南
 
@@ -118,7 +132,7 @@ export const WebNav = () => {
 
 ### 优势
 
-- **部署与托管省心**：GitHub 仓库绑定后，push 到 `main` 即由 GitHub Actions + Mintlify 自动构建发布，自带 HTTPS、CDN、构建日志与发布记录，不用自己买服务器或配 CI。
+- **部署与托管省心**：GitHub 仓库绑定 Mintlify 后，push 到 `main` 即自动构建发布，自带 HTTPS、CDN、构建日志与发布记录，不用自己买服务器或配 CI。
 - **配置集中**：`docs.json` 统一管理站点名、配色、强制深色、favicon、导航；改主题配置不用动页面代码。
 - **本地工具链完善**：`mint dev` 热更新预览、`mint validate` 严格构建校验、`mint broken-links` 链接检查，迁移和后续修改都有反馈。
 - **仍保留深度定制能力**：根目录 `style.css`、`script.js` 会自动全站加载，`snippets/*.jsx` 可写 React 组件，因此才能在 Mintlify 上做到原站 UI/交互 1:1 还原。
@@ -143,7 +157,7 @@ export const WebNav = () => {
 
 - **Mintlify 网页编辑器里会看到 `<WebNav /> could not be rendered`**：网页编辑器的预览器不支持渲染自定义 React 组件（`snippets/webnav.jsx`）。这只影响后台编辑器的预览区，不影响 `mint dev` 和线上正式构建。为保证线上体验与原站一致，项目决定保持现有 `dangerouslySetInnerHTML` 方案；要改页面请本地编辑并 push，不要在网页编辑器里改这个组件。
 - 自定义组件主要在客户端渲染，首屏 HTML 中不直接包含 198 张卡片（内容以 RSC 数据形式下发后由浏览器挂载）；对网址导航站来说不影响使用体验。
-- 线上站点为未认领站点时有效期为 24 小时，认领后会转入你的 Mintlify 账号长期保留。
+- 匿名创建的未认领站点有效期为 24 小时，认领后会转入你的 Mintlify 账号长期保留；已绑定 Mintlify 的仓库不受此限制。
 
 ## 致谢与许可
 
