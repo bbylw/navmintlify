@@ -15,6 +15,7 @@
         yearEl.textContent = new Date().getFullYear();
       }
 
+      var nav = app.querySelector("header + nav") || app.querySelector("nav");
       var navLinks = Array.from(document.querySelectorAll("header + nav a"));
       var sections = Array.from(document.querySelectorAll("main > section[id]"));
       var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -62,6 +63,7 @@
           section.hidden = hasQuery && !activeSections[section.id];
         });
 
+        if (nav) nav.classList.toggle("is-filtering", hasQuery);
         if (searchClear) searchClear.hidden = !hasQuery;
         if (searchCount) searchCount.textContent = hasQuery ? String(visibleCount) : "";
         if (searchEmpty) searchEmpty.hidden = !(hasQuery && visibleCount === 0);

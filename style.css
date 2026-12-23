@@ -90,6 +90,11 @@ body {
   color: #000;
 }
 
+#webnav-app nav.is-filtering a:is(:target-current, .active) {
+  background-color: transparent;
+  color: var(--wn-text);
+}
+
 #webnav-app nav a:active {
   background-color: #e07d00;
   color: #000;
