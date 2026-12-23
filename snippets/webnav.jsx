@@ -9,7 +9,7 @@ const webnavHtml = `
       <div class="search-field">
         <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
         <label class="sr-only" for="site-search">搜索站点名称</label>
-        <input id="site-search" class="search-input" type="search" placeholder="搜索站点名称..." autocomplete="off" spellcheck="false" aria-controls="main-content" />
+        <input id="site-search" class="search-input" type="search" placeholder="Freedom Is the Default Setting." autocomplete="off" spellcheck="false" aria-controls="main-content" />
         <span class="search-count" aria-hidden="true"></span>
         <button type="button" class="search-clear" aria-label="清空搜索" hidden>
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
