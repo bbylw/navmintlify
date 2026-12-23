@@ -12,8 +12,5 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
+      - uses: actions/checkout@v4
       - run: npx mint@latest deploy --subdomain navmintlify
