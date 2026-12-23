@@ -156,7 +156,8 @@ body {
 }
 
 #webnav-app .search-shell {
-  max-inline-size: 30rem;
+  /* 10:1 — field width is ten times its height, a clean elongated capsule measure */
+  max-inline-size: 26.25rem;
   margin: calc(0.75rem * var(--wn-ui-scale)) auto 0;
 }
 
