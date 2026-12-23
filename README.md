@@ -13,7 +13,7 @@ A web navigation site migrated from the `index.html` of [bbylw/p](https://github
 - **6 categories, 198 links**: AI Search 55, Hosted & Social 24, Utilities 95, Tech News 9, Cloud Storage 7, Email 8
 - **Original appearance**: dark theme with orange accents (`#ff9000`), black header, sticky pill category navigation, responsive card grid, Font Awesome 7.3.1 icons, footer, and 3 native `<dialog>` info modals (Privacy Policy / Terms of Use / Contact Us)
 - **Original interactions**: smooth scrolling and URL hash updates when clicking a category; automatic active-category highlighting on scroll (`scroll-target-group`, with an `IntersectionObserver` fallback); deep links such as `#ai-search`; modals powered by `commandfor` / `closedby="any"` with fallbacks for older browsers; `prefers-reduced-motion` support
-- **Site search**: filters all 198 sites live by name, URL, or category; includes a result count, empty state, clear button, and `/` keyboard shortcut
+- **Site search**: a compact capsule field under the title filters all 198 sites live by name, URL, or category; every whitespace-separated term must match. It shows a result-count badge, a clear button, and an empty state with a reset action; `/` focuses the field, `Esc` clears it, and choosing a category resets the filter
 - **Responsive**: works on desktop, tablet, and mobile (verified at 1440, 1920, 1024, 768, and 390 viewports)
 
 ## Project Structure
@@ -126,6 +126,7 @@ This bypasses the MDX component mapping so the browser receives DOM byte-for-byt
 
 - **Add/remove links or change categories**: edit the HTML in `snippets/webnav.jsx`. Each card is `<li class="link-card">` using a Font Awesome class (such as `fa-solid fa-comment-dots`) for the icon and `<h3><a href="...">` for the link; each category is `<section id="...">`, and the top `nav` links must be updated in sync.
 - **Adjust colors or sizing**: edit the custom properties at the top of `style.css` (`--wn-primary`, `--wn-bg`, `--wn-card-bg`, `--wn-text`, `--wn-ui-scale`).
+- **Adjust the search field**: `style.css` holds the geometry — `.search-shell` sets the width (currently a 420px field with a 10:1 capsule ratio at 42px height), while `.search-field` / `.search-input` / `.search-count` / `.search-clear` control height, padding, typography, and states. The placeholder lives on `#site-search` in `snippets/webnav.jsx`; matching rules and the `/` shortcut live in `applySearch()` and `clearSearch()` in `script.js`.
 - **Adjust behavior**: edit `initWebNav()` in `script.js`.
 - **Important**: do not rewrite the HTML in `snippets/webnav.jsx` as plain JSX tags; Mintlify's MDX component mapping will override them and break the styles. Keep the verbatim injection via `dangerouslySetInnerHTML`.
 - After changes, run `mint validate`, `mint broken-links`, and `mint dev` to preview; pushing to `main` deploys automatically.
@@ -183,7 +184,7 @@ For a static navigation page with 198 links, dropping it on Cloudflare Pages / V
 - **6 个分类、198 个链接**：Ai搜索 55、托管社交 24、实用工具 95、科技资讯 9、云存储 7、电子邮箱 8
 - **原版外观**：深色 + 橙色（`#ff9000`）主题、黑底页头、吸顶胶囊分类导航、响应式卡片网格、FontAwesome 7.3.1 图标、页脚与 3 个原生 `<dialog>` 信息弹窗（隐私政策 / 使用条款 / 联系我们）
 - **原版交互**：点击分类平滑滚动并写入 URL hash、滚动自动高亮当前分类（`scroll-target-group`，不支持时回退 `IntersectionObserver`）、支持 `#ai-search` 这类锚点深链、弹窗支持 `commandfor` / `closedby="any"` 并提供旧浏览器回退、`prefers-reduced-motion` 降级
-- **站内搜索**：输入即按站点名称、网址或分类实时筛选全部 198 个站点，提供结果计数、空状态、清空按钮与 `/` 快捷键
+- **站内搜索**：标题下方的紧凑胶囊输入框，输入即按站点名称、网址或分类实时筛选全部 198 个站点，多个空格分隔的关键词需全部命中；提供结果计数徽标、清空按钮、带重置操作的空状态；`/` 聚焦搜索框，`Esc` 清空，点击分类会自动重置筛选
 - **响应式**：适配桌面 / 平板 / 手机（已对比 1440、1920、1024、768、390 视口）
 
 ## 目录结构
@@ -296,6 +297,7 @@ export const WebNav = () => {
 
 - **增删链接 / 改分类**：编辑 `snippets/webnav.jsx` 里的 HTML。每张卡片是 `<li class="link-card">`，图标用 Font Awesome 类名（如 `fa-solid fa-comment-dots`），链接在 `<h3><a href="...">` 中；分类是 `<section id="...">`，顶部导航 `nav` 里的链接同步修改。
 - **调整配色 / 尺寸**：编辑 `style.css` 顶部的自定义属性（`--wn-primary`、`--wn-bg`、`--wn-card-bg`、`--wn-text`、`--wn-ui-scale`）。
+- **调整搜索框**：尺寸在 `style.css`——`.search-shell` 控制宽度（当前 420px，对应 42px 高度、10:1 的胶囊比例），`.search-field` / `.search-input` / `.search-count` / `.search-clear` 控制高度、内边距、字号与各状态；占位文案在 `snippets/webnav.jsx` 的 `#site-search` 上；匹配规则与 `/` 快捷键在 `script.js` 的 `applySearch()` 和 `clearSearch()` 中。
 - **调整交互**：编辑 `script.js` 里的 `initWebNav()`。
 - **重要**：不要把 `snippets/webnav.jsx` 里的 HTML 改写成普通 JSX 标签——会被 Mintlify 的 MDX 组件映射覆盖并破坏样式。必须保持 `dangerouslySetInnerHTML` 的原样注入方式。
 - 改完执行 `mint validate`、`mint broken-links` 和 `mint dev` 预览；提交后 push 到 `main` 会自动部署。
