@@ -1,3 +1,170 @@
+# WebNav Hub (Mintlify Edition)
+
+A web navigation site migrated from the `index.html` of [bbylw/p](https://github.com/bbylw/p), keeping the original **UI and interactions 1:1**. It is hosted, validated, and published with [Mintlify](https://mintlify.com).
+
+- Repository: <https://github.com/bbylw/navmintlify>
+- Original project: <https://github.com/bbylw/p>
+- Deployment: the repository is connected to Mintlify and publishes automatically on every push to `main`
+
+## Features and Fidelity
+
+- **6 categories, 198 links**: AI Search 55, Hosted & Social 24, Utilities 95, Tech News 9, Cloud Storage 7, Email 8
+- **Original appearance**: dark theme with orange accents (`#ff9000`), black header, sticky pill category navigation, responsive card grid, Font Awesome 7.3.1 icons, footer, and 3 native `<dialog>` info modals (Privacy Policy / Terms of Use / Contact Us)
+- **Original interactions**: smooth scrolling and URL hash updates when clicking a category; automatic active-category highlighting on scroll (`scroll-target-group`, with an `IntersectionObserver` fallback); deep links such as `#ai-search`; modals powered by `commandfor` / `closedby="any"` with fallbacks for older browsers; `prefers-reduced-motion` support
+- **Responsive**: works on desktop, tablet, and mobile (verified at 1440, 1920, 1024, 768, and 390 viewports)
+
+## Project Structure
+
+| File | Purpose |
+| --- | --- |
+| `docs.json` | Mintlify site config: name, description, orange theme (`#ff9000`), forced dark appearance, favicon, single-page navigation `["index"]`, and an empty default contextual menu |
+| `index.mdx` | Entry page; only imports `WebNav` from `/snippets/webnav.jsx` and renders `<WebNav />` |
+| `snippets/webnav.jsx` | Complete page HTML and all link data (from the original `index.html`), stored in the `webnavHtml` template string and injected verbatim with `dangerouslySetInnerHTML` |
+| `style.css` | Original page CSS (all selectors scoped to `#webnav-app`) plus a final "Mintlify integration" section that hides the docs chrome and restores the original layout |
+| `script.js` | Original behavior script (scroll highlighting, smooth scrolling, modal compatibility, etc.), adapted for Mintlify client-side routing |
+| `favicon.svg` | Site icon matching the original site |
+| `.mintignore` | Files ignored by the Mintlify build |
+| `AGENTS.md` | Project notes for AI coding agents (key pitfalls and constraints) |
+| `LICENSE` | License of the original project |
+
+## Local Development and Checks
+
+```bash
+npm i -g mint        # Requires Node.js 26 (current LTS; Mintlify needs >= 22.20.0); skip if already installed
+mint dev             # Local preview at http://localhost:3000
+mint validate        # Strict build validation (content, OpenAPI, MDX, etc.)
+mint broken-links    # Internal link check
+```
+
+> Run these commands from the project root, where `docs.json` is located.
+
+## Deployment and Publishing
+
+There are two states depending on whether the site already belongs to your Mintlify account: **Unclaimed** and **Claimed**. Choose the one that applies.
+
+### Unclaimed (current repository setup)
+
+- **When to use**: the repository is connected to a site through the Mintlify GitHub integration, as with this repository at <https://nav.mintlify.app/>.
+- **How it works**: push to `main` and Mintlify builds and publishes automatically. No `mint deploy`, no `mint claim`, and no extra GitHub Actions workflow or repository secrets are needed.
+- **Characteristics**: the site already belongs to your Mintlify workspace and stays active long-term; release status, custom domains, and deployment history are managed in the Mintlify dashboard.
+
+### Claimed (moving an anonymous site into your account)
+
+- **When to use**: a site created with `mint deploy --github --subdomain <name>` or `mint deploy --subdomain <name>` is an anonymous site not yet owned by an account (for example `https://<name>.mintlify.site/`), and it expires after 24 hours.
+- **How it works**: run `mint claim` in the project directory to generate a claim link. The site owner opens the link, signs in with any Mintlify account, and clicks **Confirm**. You can also pass `--email you@example.com` on the first deploy to prefill the email.
+- **Characteristics**: after claiming, the site moves into your Mintlify account and stays active long-term, and you can configure a custom domain. If it is not claimed, it is reclaimed after 24 hours.
+
+> If the repository is already connected to Mintlify, use the Unclaimed flow; the Claimed flow is only needed for sites created by the anonymous `mint deploy` command. Run `mint validate` after local changes.
+
+## Migration Notes and Technical Details
+
+### 1. Analyzing the Original Structure
+
+The original site is a self-contained `index.html`: inline styles + inline scripts, structured as `header` (site title) → sticky `nav` (6 category pills) → `main` (6 `section`s with 198 `li.link-card` items in total) → `footer` (year + 3 modal triggers) → 3 `<dialog class="info-dialog">` elements. The original site uses several modern browser features:
+
+- CSS `scroll-target-group` for scroll highlighting (with `:target-current`)
+- HTML Invoker Commands: `commandfor` / `command="show-modal"`
+- `<dialog closedby="any">` + `<form method="dialog">` for native closing
+
+All of these need JavaScript fallbacks in older browsers, and the migration preserves them.
+
+### 2. Pitfall 1: Do Not Write the Original HTML as Plain JSX / MDX
+
+- Writing the original HTML as ordinary JSX inside `index.mdx` causes Mintlify/MDX compilation to **drop child elements**;
+- Putting JSX in `snippets/webnav.jsx` also lets Mintlify's MDX component mapping take over: `class` on `li` / `a` / `ul` gets overridden, extra bullets and link arrows appear, and the original styles break.
+
+**Final approach**: store the original HTML verbatim in `const webnavHtml = \`...\`` inside `snippets/webnav.jsx`, and have the component return only:
+
+```jsx
+export const WebNav = () => {
+  return <div id="webnav-app" dangerouslySetInnerHTML={{ __html: webnavHtml }} />;
+};
+```
+
+This bypasses the MDX component mapping so the browser receives DOM byte-for-byte identical to the original site. `index.mdx` keeps only frontmatter, the import, and `<WebNav />`.
+
+### 3. Pitfall 2: CSS Scoping and Mintlify Style Leakage
+
+- Prefix every original CSS selector with `#webnav-app ` to avoid affecting Mintlify pages;
+- Original custom properties such as `--text-color` conflict with Mintlify/Folium variables, so rename them to `--wn-primary`, `--wn-bg`, `--wn-card-bg`, `--wn-text`, and `--wn-ui-scale`;
+- The final "Mintlify integration" section of `style.css`:
+  - hides the Mintlify chrome: `[data-layout-item=header|page-bar|sidebar|page-header|page-footer|footer|skip-link|right-rail]`;
+  - makes `[data-layout-item=layout]`, `main[data-layout-item=content]`, and `article` full-width without margins;
+  - sets `html { scrollbar-gutter: auto !important }`;
+  - restores `font-size: 16px`, `content-box`, and `margin: 0` inside `#webnav-app` (`button` stays `border-box`);
+  - removes typography leaking from Mintlify into the nav: `margin` on `> header/nav/main/footer` and `.link-grid > li`, `padding-inline` on `nav li`, `border-bottom`/`padding-bottom` on `a`, `letter-spacing`/`text-wrap`/`font-family`/`line-height` on headings, `margin-block` on `footer p`, button `line-height`, `dialog.info-dialog[open] { margin: auto }`, etc.
+
+### 4. Pitfall 3: Adapt the Script to Mintlify Client-Side Routing
+
+- Wrap the original IIFE in `initWebNav()` and use a `data-webnav-ready` flag on `#webnav-app` to make it idempotent;
+- Initialize on `DOMContentLoaded` and Mintlify's `mintlify:navigate` event, with a fallback of 20 retries at 250ms each (page content may render after the script);
+- On initialization, set `document.documentElement.lang = "zh-CN"` and `document.title = "WebNav Hub"`;
+- Prefer native `scroll-target-group` for scroll highlighting (listen to `scrollend` to sync `aria-current`), falling back to `IntersectionObserver` (`rootMargin: "-20% 0px -70% 0px"`);
+- On category click, call `preventDefault` + `scrollIntoView` + `focus({ preventScroll: true })` + `history.pushState` to update the hash, and listen to `hashchange` for deep links;
+- Feature-detect and fall back for modals using `commandfor` (Invoker Commands) and `closedby="any"` (click outside to close);
+- Fill the footer year `#year` dynamically.
+
+### 5. Mintlify Configuration Changes
+
+- Rewrite `docs.json`: `name: "WebNav Hub"`, `theme: "mint"`, `version: 2`, `colors` all set to `#ff9000`, `favicon: "/favicon.svg"`, `appearance: { default: "dark", strict: true }`, `navigation.pages: ["index"]`, and `contextual.options: []`;
+- Remove the Starter Kit's `quickstart.mdx` and `logo/`, and replace the default icon with the original `favicon.svg`;
+- Keep `style.css` and `script.js` in the project root; Mintlify loads them automatically as site-wide styles and scripts, so they do not need to be referenced in `docs.json`.
+
+### 6. Verification and Results
+
+- `mint validate` and `mint broken-links` both pass;
+- Computed styles compared between the original site and the Mintlify preview at 1440 / 1920 / 1024 / 768 / 390 viewports: `body`, `header`, `h1`, `nav`, `nav a`, `.category-title`, `.link-grid`, `.link-card`, `i`, `main`, `footer`, `footer p`, and other key elements match exactly, with only a 0.0156px-level text-width rounding difference;
+- Screenshot pixel difference is about 0.4%–1.4%, caused only by font anti-aliasing;
+- All 198 links, navigation items, footer copy, and modal copy match item by item;
+- Category navigation (`#tools`, `#tech-news`), scroll highlighting, modal open/close via buttons and backdrop click, `/#tools` deep links, and all 198 Font Awesome icons work with no JavaScript errors;
+- Verified again after a clean restart of `mint dev`, and verified on the live site after Mintlify deployment.
+
+## Customization Guide
+
+- **Add/remove links or change categories**: edit the HTML in `snippets/webnav.jsx`. Each card is `<li class="link-card">` using a Font Awesome class (such as `fa-solid fa-comment-dots`) for the icon and `<h3><a href="...">` for the link; each category is `<section id="...">`, and the top `nav` links must be updated in sync.
+- **Adjust colors or sizing**: edit the custom properties at the top of `style.css` (`--wn-primary`, `--wn-bg`, `--wn-card-bg`, `--wn-text`, `--wn-ui-scale`).
+- **Adjust behavior**: edit `initWebNav()` in `script.js`.
+- **Important**: do not rewrite the HTML in `snippets/webnav.jsx` as plain JSX tags; Mintlify's MDX component mapping will override them and break the styles. Keep the verbatim injection via `dangerouslySetInnerHTML`.
+- After changes, run `mint validate`, `mint broken-links`, and `mint dev` to preview; pushing to `main` deploys automatically.
+
+## Pros and Cons of Moving to Mintlify
+
+### Advantages
+
+- **Hassle-free deployment and hosting**: once the GitHub repository is connected to Mintlify, pushing to `main` triggers automatic builds and publishing, with HTTPS, CDN, build logs, and release history included—no server or CI setup required.
+- **Centralized configuration**: `docs.json` manages the site name, colors, forced dark mode, favicon, and navigation in one place; theme changes do not require touching page code.
+- **Solid local toolchain**: `mint dev` hot-reload preview, `mint validate` strict build validation, and `mint broken-links` link checking give fast feedback during migration and later edits.
+- **Deep customization is still possible**: root-level `style.css` and `script.js` load site-wide automatically, and `snippets/*.jsx` supports React components, which makes a 1:1 UI/interaction restoration possible on Mintlify.
+- **Docs site and AI features included**: Mintlify automatically provides `llms.txt`, `/skill.md`, Markdown export, and the `/mcp` docs MCP endpoint (a bonus for a navigation site); the free plan includes custom domains, a web editor, search, and authentication.
+- **Easy to extend**: future subpages such as "About / Submit a site / Usage guide" can reuse Mintlify's MDX, navigation, and search system directly.
+
+### Costs and Risks
+
+- **The platform is built for docs, not general static hosting**: Mintlify's MDX compiler and component mapping rewrite native tags such as `li`, `a`, and `ul`, so plain HTML/JSX gets altered. This site can only work around it by injecting the entire HTML with `dangerouslySetInnerHTML`; that is a hack and could regress if Mintlify changes its implementation.
+- **Large amount of chrome-overriding CSS**: to show only the original page, `style.css` contains many `!important` rules hiding the navbar, sidebar, and footer and resetting margins, padding, and fonts, along with fixes for Mintlify/Folium typography leakage. This is the most expensive part to maintain and the most likely to break with theme updates.
+- **The web editor cannot preview custom components**: the dashboard reports `<WebNav /> could not be rendered`, so non-technical teammates cannot edit the page visually; changing navigation content means editing the HTML string in `snippets/webnav.jsx` and pushing.
+- **Most built-in Mintlify features go unused**: sidebar, docs navigation, search UI, right-hand table of contents, footer, and more are hidden; in practice only its build, hosting, and deployment pipeline are used.
+- **First paint and SEO are worse than a purely static page**: custom components mount mainly on the client, so the 198 cards are not in the initial HTML; the page also loads the Mintlify runtime and Font Awesome CDN, which is heavier than static hosting of a single `index.html`, and degrades on slow networks or with JavaScript disabled.
+- **Platform limits and lock-in**: custom response headers, routing, and build steps are constrained by the platform; offline export (`mint export`) and rollbacks are enterprise features; and if CI/workflows use `npx mint@latest`, CLI version drift can add uncertainty.
+- **One more account/repository dependency**: deployment depends on Mintlify site ownership (unclaimed sites expire after 24 hours) and the GitHub repository trust relationship; moving platforms or back to pure static hosting would mean removing almost all of this adaptation (chrome-hiding CSS and the injection workaround).
+
+### Conclusion
+
+For a static navigation page with 198 links, dropping it on Cloudflare Pages / Vercel / GitHub Pages would be lighter and simpler. The value of choosing Mintlify is **automatic deployment, dashboard management, and room to grow into a docs site**; the cost is **carrying an ongoing layer of adaptation against the docs-site chrome**. This project currently keeps Mintlify + `dangerouslySetInnerHTML` for exact visual fidelity, so run `mint validate` and check the styles against the original after every Mintlify upgrade or theme change.
+
+## Known Notes
+
+- **Mintlify's web editor shows `<WebNav /> could not be rendered`**: the web editor previewer does not support custom React components (`snippets/webnav.jsx`). This only affects the dashboard editor preview, not `mint dev` or the production build. To keep the live experience identical to the original, the project keeps the `dangerouslySetInnerHTML` approach; edit pages locally and push instead of editing this component in the web editor.
+- Custom components render mainly on the client, so the initial HTML does not directly contain the 198 cards (content is sent as RSC data and mounted by the browser); for a web navigation site this does not affect usability.
+- Anonymous, unclaimed sites created via `mint deploy` expire after 24 hours; claiming moves them into your Mintlify account for long-term use. Repositories already connected to Mintlify are not subject to this limit.
+
+## Credits and License
+
+- Original project: [bbylw/p](https://github.com/bbylw/p); copyright and license belong to the original author (see `LICENSE`).
+- Icons: [Font Awesome Free](https://fontawesome.com/) 7.3.1 (loaded via CDN).
+
+---
+
 # WebNav Hub（Mintlify 版）
 
 由 [bbylw/p](https://github.com/bbylw/p) 的 `index.html` 迁移而来的网址导航站：**界面与交互 1:1 保持原样**，由 [Mintlify](https://mintlify.com) 承载、校验与发布。
