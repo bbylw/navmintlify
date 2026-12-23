@@ -3,7 +3,6 @@
 由 [bbylw/p](https://github.com/bbylw/p) 的 `index.html` 迁移而来的网址导航站：**界面与交互 1:1 保持原样**，由 [Mintlify](https://mintlify.com) 承载、校验与发布。
 
 - 仓库：<https://github.com/bbylw/navmintlify>
-- 复刻来源：<https://github.com/pusvsimg/minnav>
 - 原站：<https://github.com/bbylw/p>
 - 部署：仓库已绑定 Mintlify，`main` 分支推送后自动发布
 
