@@ -1,0 +1,829 @@
+@import url("https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css");
+
+/* ==========================================================================
+   WebNav Hub styles — migrated 1:1 from bbylw/p index.html
+   Every rule is scoped under #webnav-app so Mintlify's typography and
+   component styles cannot leak into the navigation UI.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --wn-ui-scale: 1;
+  --wn-primary: #ff9000;
+  --wn-bg: #0d0d0d;
+  --wn-card-bg: #1a1a1a;
+  --wn-text: #fff;
+}
+
+html {
+  scroll-padding-block-start: calc(4.5rem * var(--wn-ui-scale));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--wn-bg);
+  color: var(--wn-text);
+  line-height: 1.6;
+}
+
+#webnav-app header {
+  background-color: #000;
+  padding: calc(1rem * var(--wn-ui-scale));
+  text-align: center;
+}
+
+#webnav-app header h1 {
+  font-size: calc(2rem * var(--wn-ui-scale));
+  font-weight: bold;
+  color: var(--wn-primary);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+#webnav-app nav {
+  background-color: var(--wn-card-bg);
+  padding: calc(0.5rem * var(--wn-ui-scale));
+}
+
+#webnav-app header + nav {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1000;
+  scroll-target-group: auto;
+}
+
+#webnav-app nav ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#webnav-app nav li {
+  margin: calc(0.3rem * var(--wn-ui-scale));
+}
+
+#webnav-app nav a {
+  color: var(--wn-text);
+  text-decoration: none;
+  font-size: calc(1rem * var(--wn-ui-scale));
+  font-weight: bold;
+  padding: calc(0.5rem * var(--wn-ui-scale)) calc(0.8rem * var(--wn-ui-scale));
+  border-radius: calc(1.25rem * var(--wn-ui-scale));
+  scale: 1;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+#webnav-app nav a:hover, #webnav-app header + nav a:is(:target-current, .active) {
+  background-color: var(--wn-primary);
+  color: #000;
+}
+
+#webnav-app nav a:active {
+  background-color: #e07d00;
+  color: #000;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  #webnav-app nav a {
+    transition: background-color 0.3s, color 0.3s, scale 0.15s ease-out;
+  }
+
+  #webnav-app nav a:active {
+    scale: 0.97;
+  }
+
+}
+
+#webnav-app .skip-link:not(:focus-visible) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+#webnav-app .skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: calc(0.75rem * var(--wn-ui-scale));
+  inset-inline-start: calc(0.75rem * var(--wn-ui-scale));
+  z-index: 2000;
+  padding: calc(0.5rem * var(--wn-ui-scale)) calc(0.9rem * var(--wn-ui-scale));
+  background-color: var(--wn-primary);
+  color: #000;
+  font-weight: bold;
+  border-radius: 6px;
+  text-decoration: none;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+#webnav-app nav a:focus-visible {
+  outline: 2px solid var(--wn-primary);
+  outline-offset: 2px;
+}
+
+#webnav-app main {
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  padding: calc(1rem * var(--wn-ui-scale));
+}
+
+#webnav-app main:focus, #webnav-app main > section:focus {
+  outline: none;
+}
+
+#webnav-app main > section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(16rem * var(--wn-ui-scale));
+}
+
+#webnav-app #social {
+  contain-intrinsic-block-size: auto calc(26rem * var(--wn-ui-scale));
+}
+
+#webnav-app #tools {
+  contain-intrinsic-block-size: auto calc(96rem * var(--wn-ui-scale));
+}
+
+#webnav-app .category-title {
+  font-size: calc(1.5rem * var(--wn-ui-scale));
+  font-weight: bold;
+  margin-block: calc(2rem * var(--wn-ui-scale)) calc(1rem * var(--wn-ui-scale));
+  margin-inline: 0;
+  color: var(--wn-primary);
+  border-inline-start: 4px solid var(--wn-primary);
+  padding-inline-start: calc(0.6rem * var(--wn-ui-scale));
+  text-transform: uppercase;
+}
+
+#webnav-app .link-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-block-end: calc(2rem * var(--wn-ui-scale));
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(8rem * var(--wn-ui-scale))), 1fr));
+  gap: calc(1rem * var(--wn-ui-scale));
+}
+
+#webnav-app .link-card {
+  background-color: var(--wn-card-bg);
+  border-radius: 8px;
+  padding: calc(1.2rem * var(--wn-ui-scale)) calc(0.8rem * var(--wn-ui-scale));
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 5.625rem;
+  position: relative;
+  overflow: clip;
+  translate: 0;
+  scale: 1;
+}
+
+#webnav-app .link-card:hover {
+  background-color: #2a2a2a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#webnav-app .link-card:active, #webnav-app .link-card:has(> h3 > a:active) {
+  background-color: #333;
+}
+
+#webnav-app .link-card i {
+  font-size: calc(1.8rem * var(--wn-ui-scale));
+  margin-block-end: calc(0.7rem * var(--wn-ui-scale));
+  color: var(--wn-primary);
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  #webnav-app .link-card {
+    transition: translate 0.2s ease-out, scale 0.15s ease-out;
+  }
+
+  #webnav-app .link-card:hover {
+    translate: 0 -2px;
+  }
+
+  #webnav-app .link-card:active, #webnav-app .link-card:has(> h3 > a:active) {
+    translate: 0 0;
+    scale: 0.98;
+  }
+
+  #webnav-app .link-card i {
+    transition: scale 0.2s ease;
+  }
+
+  #webnav-app .link-card:hover i {
+    scale: 1.1;
+  }
+
+}
+
+#webnav-app .link-card h3 {
+  font-size: calc(0.9rem * var(--wn-ui-scale));
+  margin: 0;
+  color: var(--wn-text);
+  line-height: 1.3;
+  font-weight: 500;
+  max-inline-size: 100%;
+  min-block-size: 2.6em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-block: 0;
+  padding-inline: calc(0.3rem * var(--wn-ui-scale));
+}
+
+#webnav-app .link-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#webnav-app .link-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+#webnav-app .link-card h3 a:focus-visible {
+  outline: 2px solid var(--wn-primary);
+  outline-offset: 2px;
+}
+
+@supports selector(:has(*)) {
+
+  #webnav-app .link-card:has(> h3 > a:focus-visible) {
+    outline: 2px solid var(--wn-primary);
+    outline-offset: -2px;
+  }
+
+  #webnav-app .link-card:has(> h3 > a:focus-visible) h3 a:focus-visible {
+    outline: none;
+  }
+
+}
+
+#webnav-app footer {
+  background-color: #000;
+  color: #ccc;
+  text-align: center;
+  padding: calc(1rem * var(--wn-ui-scale));
+  font-size: calc(0.75rem * var(--wn-ui-scale));
+}
+
+#webnav-app .footer-links {
+  margin-block-start: calc(0.6rem * var(--wn-ui-scale));
+  padding: calc(0.5rem * var(--wn-ui-scale));
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#webnav-app .footer-links button {
+  background-color: transparent;
+  border: 0;
+  font-family: inherit;
+  color: #ccc;
+  margin-block: 0;
+  margin-inline: calc(0.6rem * var(--wn-ui-scale));
+  padding: calc(0.5rem * var(--wn-ui-scale)) calc(0.8rem * var(--wn-ui-scale));
+  border-radius: calc(1.25rem * var(--wn-ui-scale));
+  font-size: calc(0.75rem * var(--wn-ui-scale));
+  font-weight: bold;
+  cursor: pointer;
+  scale: 1;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+#webnav-app .footer-links button:hover {
+  background-color: var(--wn-primary);
+  color: #000;
+}
+
+#webnav-app .footer-links button:active {
+  background-color: #e07d00;
+  color: #000;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  #webnav-app .footer-links button {
+    transition: background-color 0.3s, color 0.3s, scale 0.15s ease-out;
+  }
+
+  #webnav-app .footer-links button:active {
+    scale: 0.97;
+  }
+
+}
+
+#webnav-app .footer-links button:focus-visible {
+  outline: 2px solid var(--wn-primary);
+  outline-offset: 2px;
+}
+
+#webnav-app dialog.info-dialog {
+  background-color: var(--wn-card-bg);
+  color: var(--wn-text);
+  border: 1px solid #333;
+  border-radius: 10px;
+  max-inline-size: calc(28rem * var(--wn-ui-scale));
+  inline-size: calc(100% - 2rem * var(--wn-ui-scale));
+  padding: calc(1.5rem * var(--wn-ui-scale));
+  text-align: start;
+  line-height: 1.6;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+#webnav-app dialog.info-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+#webnav-app dialog.info-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+#webnav-app dialog.info-dialog h2 {
+  margin: 0;
+  margin-block-end: calc(0.75rem * var(--wn-ui-scale));
+  color: var(--wn-primary);
+  font-size: calc(1.2rem * var(--wn-ui-scale));
+}
+
+#webnav-app dialog.info-dialog p {
+  margin: 0;
+  margin-block-end: calc(1rem * var(--wn-ui-scale));
+  color: #e0e0e0;
+  font-size: calc(0.9rem * var(--wn-ui-scale));
+}
+
+#webnav-app dialog.info-dialog a {
+  color: var(--wn-primary);
+}
+
+#webnav-app dialog.info-dialog a:hover {
+  text-decoration-thickness: 2px;
+}
+
+#webnav-app dialog.info-dialog a:active {
+  opacity: 0.8;
+}
+
+#webnav-app dialog.info-dialog a:focus-visible {
+  outline: 2px solid var(--wn-primary);
+  outline-offset: 2px;
+}
+
+#webnav-app dialog.info-dialog .dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: calc(1.25rem * var(--wn-ui-scale));
+}
+
+#webnav-app dialog.info-dialog button[type="submit"] {
+  background-color: var(--wn-primary);
+  color: #000;
+  border: 0;
+  border-radius: 6px;
+  padding: calc(0.45rem * var(--wn-ui-scale)) calc(1rem * var(--wn-ui-scale));
+  font-size: calc(0.875rem * var(--wn-ui-scale));
+  font-weight: bold;
+  cursor: pointer;
+  scale: 1;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+#webnav-app dialog.info-dialog button[type="submit"]:hover {
+  background-color: #ffa733;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+#webnav-app dialog.info-dialog button[type="submit"]:active {
+  background-color: #e07d00;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  #webnav-app dialog.info-dialog button[type="submit"] {
+    transition: background-color 0.2s, box-shadow 0.2s, scale 0.15s ease-out;
+  }
+
+  #webnav-app dialog.info-dialog button[type="submit"]:active {
+    scale: 0.97;
+  }
+
+}
+
+#webnav-app dialog.info-dialog button[type="submit"]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 75em) {
+
+  #webnav-app main {
+    max-inline-size: 95%;
+  }
+
+}
+
+@media (max-width: 48em) {
+
+  :root {
+    --wn-ui-scale: 0.9375;
+  }
+
+  html {
+    scroll-padding-block-start: calc(6.5rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app main {
+    padding: calc(0.8rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app .link-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(7rem * var(--wn-ui-scale))), 1fr));
+    gap: calc(0.8rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app nav {
+    padding: calc(0.4rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app nav a {
+    padding: calc(0.4rem * var(--wn-ui-scale)) calc(0.7rem * var(--wn-ui-scale));
+    font-size: calc(0.95rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app .category-title {
+    font-size: calc(1.4rem * var(--wn-ui-scale));
+    margin-block: calc(1.8rem * var(--wn-ui-scale)) calc(1rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app .link-card {
+    padding: calc(1rem * var(--wn-ui-scale)) calc(0.6rem * var(--wn-ui-scale));
+    min-block-size: 5rem;
+  }
+
+  #webnav-app .link-card i {
+    font-size: calc(1.6rem * var(--wn-ui-scale));
+    margin-block-end: calc(0.5rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app .link-card h3 {
+    font-size: calc(0.8rem * var(--wn-ui-scale));
+  }
+
+}
+
+@media (max-width: 30em) {
+
+  :root {
+    --wn-ui-scale: 0.875;
+  }
+
+  #webnav-app main {
+    padding: calc(0.6rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app .link-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(6rem * var(--wn-ui-scale))), 1fr));
+    gap: calc(0.7rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app header h1 {
+    font-size: calc(1.6rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app nav li {
+    margin: calc(0.25rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app nav a {
+    padding: calc(0.35rem * var(--wn-ui-scale)) calc(0.6rem * var(--wn-ui-scale));
+    font-size: calc(0.9rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app .link-card {
+    padding: calc(0.8rem * var(--wn-ui-scale)) calc(0.5rem * var(--wn-ui-scale));
+    min-block-size: 4.375rem;
+  }
+
+  #webnav-app .link-card i {
+    font-size: calc(1.4rem * var(--wn-ui-scale));
+    margin-block-end: calc(0.4rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app .link-card h3 {
+    font-size: calc(0.75rem * var(--wn-ui-scale));
+    padding-inline: calc(0.2rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app footer {
+    padding: calc(0.8rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app .footer-links button {
+    margin-inline: calc(0.4rem * var(--wn-ui-scale));
+    padding: calc(0.35rem * var(--wn-ui-scale)) calc(0.6rem * var(--wn-ui-scale));
+    font-size: calc(0.7rem * var(--wn-ui-scale));
+    min-block-size: 24px;
+    min-inline-size: 24px;
+  }
+
+}
+
+@media (max-width: 22.5em) {
+
+  :root {
+    --wn-ui-scale: 0.8125;
+  }
+
+  #webnav-app .link-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(5.5rem * var(--wn-ui-scale))), 1fr));
+    gap: calc(0.6rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app header h1 {
+    font-size: calc(1.4rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app .link-card i {
+    font-size: calc(1.3rem * var(--wn-ui-scale));
+    margin-block-end: calc(0.3rem * var(--wn-ui-scale));
+  }
+
+  #webnav-app .link-card h3 {
+    font-size: calc(0.7rem * var(--wn-ui-scale));
+    padding-inline: calc(0.15rem * var(--wn-ui-scale));
+  }
+
+}
+
+@media (pointer: coarse) {
+
+  #webnav-app nav a, #webnav-app .footer-links button, #webnav-app dialog.info-dialog button[type="submit"] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+
+  #webnav-app .skip-link:focus-visible {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+
+  #webnav-app .footer-links {
+    gap: 0.25rem 0;
+  }
+
+}
+
+@media (pointer: coarse) and (max-width: 48em) {
+
+  html {
+    scroll-padding-block-start: calc(8rem * var(--wn-ui-scale));
+  }
+
+}
+
+@media (prefers-contrast: more) {
+
+  #webnav-app header + nav {
+    border-block-end: 1px solid #999;
+  }
+
+  #webnav-app nav a, #webnav-app .footer-links button {
+    border: 1px solid #767676;
+  }
+
+  #webnav-app nav a:hover, #webnav-app nav a:active, #webnav-app header + nav a:is(:target-current, .active), #webnav-app .footer-links button:hover, #webnav-app .footer-links button:active {
+    border-color: var(--wn-primary);
+  }
+
+  #webnav-app .link-card {
+    border: 1px solid #999;
+  }
+
+  #webnav-app .link-card:hover, #webnav-app .link-card:active, #webnav-app .link-card:has(> h3 > a:active), #webnav-app .link-card:has(> h3 > a:focus-visible) {
+    border-color: var(--wn-primary);
+  }
+
+  #webnav-app footer {
+    border-block-start: 1px solid #999;
+    color: #fff;
+  }
+
+  #webnav-app .footer-links button {
+    color: #fff;
+  }
+
+  #webnav-app dialog.info-dialog {
+    border-color: #999;
+  }
+
+  #webnav-app dialog.info-dialog p {
+    color: #fff;
+  }
+
+}
+
+@media (forced-colors: active) {
+
+  #webnav-app .link-card {
+    border: 1px solid CanvasText;
+  }
+
+  #webnav-app .link-card:hover, #webnav-app .link-card:has(> h3 > a:focus-visible) {
+    border-color: Highlight;
+  }
+
+  #webnav-app header + nav a:is(:target-current, .active) {
+    outline: 2px solid Highlight;
+  }
+
+  #webnav-app .skip-link:focus-visible {
+    border: 1px solid ButtonText;
+  }
+
+  #webnav-app dialog.info-dialog {
+    border: 1px solid CanvasText;
+  }
+
+}
+
+/* ==========================================================================
+   Mintlify integration — hide docs chrome and let WebNav Hub own the viewport
+   ========================================================================== */
+
+/* Hide Mintlify's header, sidebar, TOC, pagination, footer and skip link */
+[data-layout-item="header"],
+[data-layout-item="page-bar"],
+[data-layout-item="sidebar"],
+[data-layout-item="page-header"],
+[data-layout-item="page-footer"],
+[data-layout-item="footer"],
+[data-layout-item="skip-link"],
+[data-layout-item="right-rail"] {
+  display: none !important;
+}
+
+/* Let the docs layout become a plain full-width canvas */
+[data-layout-item="layout"] {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+}
+
+main[data-layout-item="content"] {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+article[data-layout-item="article"] {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html,
+body {
+  background-color: var(--wn-bg) !important;
+  color: var(--wn-text) !important;
+}
+
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: Arial, sans-serif !important;
+  line-height: 1.6 !important;
+}
+
+#webnav-app {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--wn-bg);
+  color: var(--wn-text);
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+/* Original page relies on content-box sizing (Mintlify preflight forces border-box) */
+#webnav-app,
+#webnav-app *,
+#webnav-app *::before,
+#webnav-app *::after {
+  box-sizing: content-box;
+}
+
+#webnav-app button {
+  box-sizing: border-box;
+}
+
+/* Original page has no reserved scrollbar gutter */
+html {
+  scrollbar-gutter: auto !important;
+}
+
+/* Mintlify applies a 24px "sibling" top margin inside .folium; the original has none */
+#webnav-app > header,
+#webnav-app > nav,
+#webnav-app > main,
+#webnav-app > footer {
+  margin-block: 0;
+}
+
+/* Mintlify's folium styles add padding to list items and a bottom border to links */
+#webnav-app nav li {
+  padding-inline: 0;
+}
+
+/* Mintlify adds a top margin to repeated block siblings inside .folium */
+#webnav-app .link-grid > li {
+  margin: 0;
+}
+
+#webnav-app a {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Neutralise Mintlify "folium" typography that still targets raw headings/paragraphs */
+#webnav-app h1,
+#webnav-app h2,
+#webnav-app h3 {
+  font-family: inherit;
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+
+#webnav-app h1,
+#webnav-app h2 {
+  line-height: inherit;
+}
+
+#webnav-app p {
+  text-wrap: wrap;
+}
+
+/* Restore UA paragraph margins inside the footer (Mintlify resets them to 0) */
+#webnav-app footer p {
+  margin-block: 1em;
+}
+
+/* Restore UA button line-height (Mintlify's preflight makes buttons inherit 1.6) */
+#webnav-app .footer-links button,
+#webnav-app dialog.info-dialog button[type="submit"] {
+  line-height: normal;
+}
+
+/* Modals rely on the UA `margin: auto` for centring, which preflight zeroes out */
+#webnav-app dialog.info-dialog[open] {
+  margin: auto;
+}

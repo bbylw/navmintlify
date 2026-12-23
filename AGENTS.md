@@ -10,11 +10,11 @@
 
 ## About this project
 
-- This is a documentation site built on [Mintlify](https://mintlify.com)
-- Pages are MDX files with YAML frontmatter
-- Configuration lives in `docs.json`
-- Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP
-- Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to query information about using Mintlify via MCP
+- 网址导航站 WebNav Hub（由 github.com/bbylw/p 的 index.html 迁移而来，UI 与交互保持原样）
+- 站点基于 [Mintlify](https://mintlify.com)；配置在 `docs.json`，入口页 `index.mdx` 只渲染 `snippets/webnav.jsx` 的 `<WebNav />`
+- `snippets/webnav.jsx` 用 `dangerouslySetInnerHTML` 原样注入 HTML：不要把这些标记改写为普通 JSX 标签，否则会被 Mintlify 的 MDX 组件覆盖并破坏样式
+- 原页面样式在 `style.css`（作用域 `#webnav-app`，末尾 "Mintlify integration" 段隐藏文档外壳），行为脚本在 `script.js`
+- 改完运行 `mint validate` 与 `mint dev` 检查
 
 ## Terminology
 
