@@ -323,8 +323,8 @@ const webnavHtml = `
           <h3><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a></h3>
         </li>
         <li class="link-card">
-          <i class="fa-solid fa-download" aria-hidden="true"></i>
-          <h3><a href="https://www.y2mate.com/" target="_blank" rel="noopener noreferrer">油管视频下载</a></h3>
+          <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+          <h3><a href="https://www.mintlify.com/" target="_blank" rel="noopener noreferrer">Mintlify</a></h3>
         </li>
         <li class="link-card">
           <i class="fa-solid fa-download" aria-hidden="true"></i>
